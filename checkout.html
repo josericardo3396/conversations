@@ -12,8 +12,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         .container {
@@ -22,13 +24,14 @@
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             text-align: center;
         }
 
         h1 {
             color: #333;
             margin-bottom: 1.5rem;
+            margin-top: 0;
         }
 
         .product-list {
@@ -37,77 +40,131 @@
             border: 1px solid #eee;
             padding: 1rem;
             border-radius: 4px;
+            background-color: #fafafa;
         }
 
         .product-item {
-            margin-bottom: 0.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #f9f9f9;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .product-item:last-child {
             border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
         }
 
         .label {
             font-weight: bold;
             color: #555;
+            font-size: 0.85rem;
         }
 
         .value {
             color: #000;
+            font-weight: 600;
+        }
+
+        .total-box {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            padding: 10px;
+            background: #f0f4f8;
+            border-radius: 4px;
         }
 
         .coupon-box {
             background-color: #e8f5e9;
             color: #2e7d32;
-            padding: 0.5rem;
+            padding: 0.6rem;
             border-radius: 4px;
             margin-bottom: 1rem;
             display: none;
         }
 
+        .btn-confirm {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background-color: #1b5e20;
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: #666;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-back:hover {
+            background-color: #f0f0f0;
+        }
+
         .validation-msg {
             color: #0288d1;
             font-weight: 600;
-            margin-top: 1rem;
+            margin-top: 1.2rem;
             font-size: 0.9rem;
             animation: pulse 2s infinite;
         }
 
+        .success-banner {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
         @keyframes pulse {
-            0% {
-                opacity: 0.6;
-            }
-
-            50% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 0.6;
-            }
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
         }
     </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1165881323027156');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-    
-    
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1165881323027156');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
 </head>
 
 <body>
@@ -116,74 +173,98 @@ src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
         <h1>Resumen de Compra</h1>
 
         <div id="products" class="product-list">
-            <!-- Los productos se cargarán aquí dinámicamente -->
             <p style="color: #888;">Cargando detalles del pedido...</p>
         </div>
 
-        <div id="coupon-area" class="coupon-box">
-            <!-- Cupón se mostrará aquí -->
+        <div id="total-area" class="total-box" style="display: none;"></div>
+
+        <div id="coupon-area" class="coupon-box"></div>
+
+        <button id="btn-confirm" class="btn-confirm" style="display: none;" onclick="completePurchase()">
+            Confirmar Pago Simulado
+        </button>
+
+        <button class="btn-back" onclick="window.location.href='product.html'">
+            ← Volver al Catálogo
+        </button>
+
+        <div id="success-banner" class="success-banner">
+            ¡Compra simulada con éxito!<br>
+            <span style="font-size: 0.85rem; font-weight: normal;">Evento 'Purchase' enviado al Pixel de Meta.</span>
         </div>
 
-        <div class="validation-msg">
+        <div id="validation-msg" class="validation-msg">
             Validación de Meta en curso...
         </div>
     </div>
 
     <script>
+        // Catálogo de referencia para calcular precios en el resumen
+        const catalogPrices = {
+            'gorra-blanca': { name: 'Gorra Blanca Clásica', price: 25.00 },
+            'camiseta-negra': { name: 'Camiseta Negra Básica', price: 35.00 }
+        };
+
+        let itemsToTrack = [];
+        let calculatedTotal = 0;
+
         document.addEventListener('DOMContentLoaded', function () {
             const params = new URLSearchParams(window.location.search);
-
-            // REVISIÓN: Lógica principal para soportar el formato de Meta (Java style)
-            // Meta puede enviar: ?products=item1:2,item2:1&coupon=CODE
             const productsParam = params.get('products');
             const coupon = params.get('coupon') || params.get('coupon_code');
 
             const productsContainer = document.getElementById('products');
             const couponArea = document.getElementById('coupon-area');
+            const totalArea = document.getElementById('total-area');
+            const btnConfirm = document.getElementById('btn-confirm');
 
-            let itemsToTrack = [];
             let htmlContent = '';
 
             // 1. Lógica de "products" (Lista separada por comas)
             if (productsParam) {
-                // Equivalente al código Java: products.split(",") -> separar por ":"
                 const entries = productsParam.split(',');
 
                 entries.forEach(entry => {
-                    // entry ej: "gorra blanca:4"
                     const parts = entry.split(':');
                     if (parts.length >= 2) {
                         const id = parts[0].trim();
                         const qty = parseInt(parts[1]) || 1;
+                        const productInfo = catalogPrices[id] || { name: id, price: 10.00 };
+                        const subtotal = productInfo.price * qty;
 
-                        itemsToTrack.push({ id: id, quantity: qty });
+                        calculatedTotal += subtotal;
+                        itemsToTrack.push({ id: id, quantity: qty, price: productInfo.price });
 
                         htmlContent += `
                         <div class="product-item">
-                            <div class="label">Producto ID:</div>
-                            <div class="value">${id}</div>
-                            <div class="label" style="margin-top:4px;">Cantidad:</div>
-                            <div class="value">${qty}</div>
+                            <div>
+                                <div class="value">${productInfo.name}</div>
+                                <div class="label">ID: ${id} | Cant: ${qty}</div>
+                            </div>
+                            <div class="value">$${subtotal.toFixed(2)}</div>
                         </div>
                     `;
                     }
                 });
-
-                // 2. Fallback: Lógica antigua para un solo item (?item_id=X&quantity=Y)
             } else {
+                // Fallback para un solo item
                 const itemId = params.get('item_id') || params.get('id');
                 const quantity = params.get('quantity');
 
                 if (itemId) {
                     const qty = parseInt(quantity) || 1;
-                    itemsToTrack.push({ id: itemId, quantity: qty });
+                    const productInfo = catalogPrices[itemId] || { name: itemId, price: 10.00 };
+                    calculatedTotal = productInfo.price * qty;
+
+                    itemsToTrack.push({ id: itemId, quantity: qty, price: productInfo.price });
 
                     htmlContent = `
                     <div class="product-item">
-                        <div class="label">Producto ID:</div>
-                        <div class="value">${itemId}</div>
-                        <div class="label" style="margin-top:4px;">Cantidad:</div>
-                        <div class="value">${qty}</div>
+                        <div>
+                            <div class="value">${productInfo.name}</div>
+                            <div class="label">ID: ${itemId} | Cant: ${qty}</div>
+                        </div>
+                        <div class="value">$${calculatedTotal.toFixed(2)}</div>
                     </div>
                 `;
                 }
@@ -192,18 +273,20 @@ src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
             // Renderizar Productos
             if (itemsToTrack.length > 0) {
                 productsContainer.innerHTML = htmlContent;
+                totalArea.style.display = 'block';
+                totalArea.textContent = `Total a Pagar: $${calculatedTotal.toFixed(2)} USD`;
+                btnConfirm.style.display = 'block';
 
-                // Integración Pixel: InitiateCheckout
-                // Enviamos todos los IDs y la suma de cantidades o items individuales
                 const contentIds = itemsToTrack.map(i => i.id);
                 const totalQty = itemsToTrack.reduce((acc, curr) => acc + curr.quantity, 0);
 
+                // Evento InitiateCheckout
                 fbq('track', 'InitiateCheckout', {
                     content_ids: contentIds,
                     content_type: 'product',
                     num_items: totalQty,
                     currency: 'USD',
-                    value: 0.00
+                    value: calculatedTotal
                 });
                 console.log("Evento InitiateCheckout enviado para:", contentIds);
 
@@ -211,12 +294,32 @@ src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
                 productsContainer.innerHTML = '<p>No se detectaron productos en la URL.</p>';
             }
 
-            // 3. Mostrar Cupón
+            // Mostrar Cupón
             if (coupon) {
                 couponArea.style.display = 'block';
                 couponArea.innerHTML = `<strong>Cupón Aplicado:</strong> ${coupon}`;
             }
         });
+
+        // Simular finalización de compra
+        function completePurchase() {
+            const contentIds = itemsToTrack.map(i => i.id);
+            const totalQty = itemsToTrack.reduce((acc, curr) => acc + curr.quantity, 0);
+
+            // Disparar evento Purchase de Meta Pixel
+            fbq('track', 'Purchase', {
+                content_ids: contentIds,
+                content_type: 'product',
+                num_items: totalQty,
+                currency: 'USD',
+                value: calculatedTotal
+            });
+
+            document.getElementById('btn-confirm').style.display = 'none';
+            document.getElementById('validation-msg').style.display = 'none';
+            document.getElementById('success-banner').style.display = 'block';
+            console.log("Evento Purchase enviado:", { contentIds, total: calculatedTotal });
+        }
     </script>
 
 </body>
