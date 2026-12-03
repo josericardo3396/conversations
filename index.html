@@ -20,6 +20,9 @@
       text-decoration: none;
       margin-right: 10px;
     }
+    header a:hover {
+      text-decoration: underline;
+    }
     .card-container {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -45,149 +48,104 @@
       margin-top: 10px;
     }
     .footer {
-  background-color: #4CAF50;
-  color: white;
-  padding: 40px 20px 20px;
-  font-family: Arial, sans-serif;
-}
-
-.footer-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  max-width: 1200px;
-  margin: auto;
-}
-
-.footer-column {
-  flex: 1 1 300px;
-  margin: 10px;
-}
-
-.footer-column h5 {
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-
-.footer-column ul {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-column ul li {
-  margin-bottom: 5px;
-}
-
-.footer-column a {
-  color: white;
-  text-decoration: none;
-}
-
-.footer-column a:hover {
-  text-decoration: underline;
-}
-
-.footer-bottom {
-  text-align: center;
-  margin-top: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  padding-top: 10px;
-  font-size: 14px;
-}
+      background-color: #4CAF50;
+      color: white;
+      padding: 40px 20px 20px;
+      font-family: Arial, sans-serif;
+    }
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .footer-column {
+      flex: 1 1 300px;
+      margin: 10px;
+    }
+    .footer-column h5 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-column ul li {
+      margin-bottom: 5px;
+    }
+    .footer-column a {
+      color: white;
+      text-decoration: none;
+    }
+    .footer-column a:hover {
+      text-decoration: underline;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 10px;
+      font-size: 14px;
+    }
   </style>
   <!-- Meta Pixel Code -->
-
 </head>
 <body>
   <header>
     <h1>Viajes</h1>
     <nav>
-      <a href="#">Inicio</a>
+      <a href="index.html">Inicio</a>
       <a href="#">Sobre nosotros</a>
+      <a href="product.html">Productos</a>
       <a href="#">Viajes</a>
     </nav>
   </header>
   <div class="card-container">    
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospedaje en México">
       <h2>Hospedaje en México</h2>
       <p>Disfruta de una estancia en el corazón de México con este hermoso apartamento.</p>
     </div>    
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospedaje en París">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospedaje en Argentina">
       <h2>Hospedaje en Argentina</h2>
       <p>Disfruta de una estancia en el corazón de Argentina con este hermoso apartamento.</p>
     </div>
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1582063289852-62e3ba2747f8?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospedaje en París">
+      <img src="https://images.unsplash.com/photo-1582063289852-62e3ba2747f8?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospedaje en Cuba">
       <h2>Hospedaje en Cuba</h2>
       <p>Disfruta de una estancia en el corazón de Cuba con este hermoso apartamento.</p>
     </div>
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1598228723793-52759bba239c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <img src="https://images.unsplash.com/photo-1598228723793-52759bba239c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospedaje en España">
       <h2>Hospedaje en España</h2>
       <p>Disfruta de una estancia en el corazón de España con este hermoso apartamento.</p>
     </div>
-</body>
+  </div>
+
   <!--doppler-->
   <div id="beplic-content" page-id="XvJYHGXdvoeaMt07WRKN9KHvD"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://conversations.fromdoppler.com/assets/content/js/app-beplic-external-chat.js"></script>  
-  <!--Prod chat web-->
-  <!--<div id="beplic-content" page-id="FEJo3RnoJJS0JezMIEx0KYeUS"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://app.beplic.io/assets/content/js/app-beplic-external-chat.js"></script>-->
-  <!--keycloak qa-->
-  <!--<div id="beplic-content" page-id="PhQ6IEFv4qBXNWlIQbAm3ABDw"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://qa.beplic.io/assets/content/js/qa-beplic-external-chat.js"></script>-->
-  <!--sesion bot-->
-<!--<div id="beplic-content" page-id="zk9Egg4J0tNsdduCcpzEG3gEu"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://qa.beplic.io/assets/content/js/qa-beplic-external-chat.js"></script>-->
-  
-  <!--<div id="beplic-content" page-id="v6b65kCKuDF82fVICPQ96XEHu"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://app.beplic.io/assets/content/js/app-beplic-external-chat.js"></script>-->
-  <!--<div id="beplic-content" page-id="N5k6Eh482XsNTq6rN6cAN1MFG"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://conversations.fromdoppler.com/assets/content/js/app-beplic-external-chat.js"></script>-->
+  <script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
+  <script type="text/javascript" src="https://conversations.fromdoppler.com/assets/content/js/app-beplic-external-chat.js"></script>
 
-<!--<div id="beplic-content" page-id="iZigxwW50Ek9greCh1KPip4tr"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://conversationsqa.fromdoppler.net/assets/content/js/qa-beplic-external-chat.js"></script>-->
-  <!--<div id="beplic-content" page-id="p4aR5znX4k5g8tXl3UQJ2WTK0"></div> <script type="text/javascript"> document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script> <script type="text/javascript" src="https://qa.beplic.io/assets/content/js/qa-beplic-external-chat.js"></script>-->
-  <!--Sala PRUEBAS PROD - CHATS -->
-  <!--<div id="beplic-content" page-id="v6b65kCKuDF82fVICPQ96XEHu"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://app.beplic.io/assets/content/js/app-beplic-external-chat.js"></script>-->
-  <!--Juan test chat-->
-  <!--<div id="beplic-content" page-id="SQlKln8Kw5IcqC0HvtmDlYHsL"></div> <script type="text/javascript"> document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script> <script type="text/javascript" src="https://qa.beplic.io/assets/content/js/qa-beplic-external-chat.js"></script>-->
-  <!--<div id="beplic-content" page-id="423f1MDByt1a2s4ebhCJ1goE1O"></div> <script type="text/javascript"> document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script> <script type="text/javascript" src="https://qa.beplic.io/assets/content/js/qa-beplic-external-chat.js"></script>-->
-  <!--Sala de prod Conversaciones josericardo3396.github.io-->
-  <!--<div id="beplic-content" page-id="N5k6Eh482XsNTq6rN6cAN1MFG"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://conversations.fromdoppler.com/assets/content/js/app-beplic-external-chat.js"></script>-->
-  <!--Conversaciones QA-->
-<!--<div id="beplic-content" page-id="PFz6fiJZx3ftiTkliZmkumWnY"></div>
-<script type="text/javascript">document.getElementById("beplic-content").setAttribute("data-host", window.location.host)</script>
-<script type="text/javascript" src="https://conversationsqa.fromdoppler.net/assets/content/js/qa-beplic-external-chat.js"></script>-->
   <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1165881323027156');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1165881323027156');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</body>
 </html>
-
