@@ -146,6 +146,7 @@
             100% { opacity: 0.6; }
         }
     </style>
+
     <!-- Meta Pixel Code -->
     <script>
         !function (f, b, e, v, n, t, s) {
@@ -199,7 +200,6 @@
     </div>
 
     <script>
-        // Catálogo de referencia para calcular precios en el resumen
         const catalogPrices = {
             'gorra-blanca': { name: 'Gorra Blanca Clásica', price: 25.00 },
             'camiseta-negra': { name: 'Camiseta Negra Básica', price: 35.00 }
@@ -220,7 +220,6 @@
 
             let htmlContent = '';
 
-            // 1. Lógica de "products" (Lista separada por comas)
             if (productsParam) {
                 const entries = productsParam.split(',');
 
@@ -247,7 +246,6 @@
                     }
                 });
             } else {
-                // Fallback para un solo item
                 const itemId = params.get('item_id') || params.get('id');
                 const quantity = params.get('quantity');
 
@@ -270,7 +268,6 @@
                 }
             }
 
-            // Renderizar Productos
             if (itemsToTrack.length > 0) {
                 productsContainer.innerHTML = htmlContent;
                 totalArea.style.display = 'block';
@@ -279,37 +276,46 @@
 
                 const contentIds = itemsToTrack.map(i => i.id);
                 const totalQty = itemsToTrack.reduce((acc, curr) => acc + curr.quantity, 0);
+                const contentsPayload = itemsToTrack.map(i => ({
+                    id: i.id,
+                    quantity: i.quantity,
+                    item_price: i.price
+                }));
 
-                // Evento InitiateCheckout
+                // Evento estándar InitiateCheckout de Meta
                 fbq('track', 'InitiateCheckout', {
                     content_ids: contentIds,
                     content_type: 'product',
+                    contents: contentsPayload,
                     num_items: totalQty,
                     currency: 'USD',
                     value: calculatedTotal
                 });
-                console.log("Evento InitiateCheckout enviado para:", contentIds);
-
+                console.log('Meta Pixel -> InitiateCheckout:', { contentIds, value: calculatedTotal });
             } else {
                 productsContainer.innerHTML = '<p>No se detectaron productos en la URL.</p>';
             }
 
-            // Mostrar Cupón
             if (coupon) {
                 couponArea.style.display = 'block';
                 couponArea.innerHTML = `<strong>Cupón Aplicado:</strong> ${coupon}`;
             }
         });
 
-        // Simular finalización de compra
         function completePurchase() {
             const contentIds = itemsToTrack.map(i => i.id);
             const totalQty = itemsToTrack.reduce((acc, curr) => acc + curr.quantity, 0);
+            const contentsPayload = itemsToTrack.map(i => ({
+                id: i.id,
+                quantity: i.quantity,
+                item_price: i.price
+            }));
 
-            // Disparar evento Purchase de Meta Pixel
+            // Evento estándar Purchase de Meta
             fbq('track', 'Purchase', {
                 content_ids: contentIds,
                 content_type: 'product',
+                contents: contentsPayload,
                 num_items: totalQty,
                 currency: 'USD',
                 value: calculatedTotal
@@ -318,26 +324,10 @@
             document.getElementById('btn-confirm').style.display = 'none';
             document.getElementById('validation-msg').style.display = 'none';
             document.getElementById('success-banner').style.display = 'block';
-            console.log("Evento Purchase enviado:", { contentIds, total: calculatedTotal });
+            console.log('Meta Pixel -> Purchase:', { contentIds, value: calculatedTotal });
         }
     </script>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1165881323027156');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1165881323027156&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+
 </body>
 
 </html>
